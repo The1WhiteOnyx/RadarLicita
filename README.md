@@ -1,2 +1,2 @@
 # RadarLicita
-AV2 - Inovação e Startups:
+AV2 - Inovação e Startups
