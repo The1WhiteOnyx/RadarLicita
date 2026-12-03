@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RadarLicita — licitações certas para pequenas empresas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Tela de login -->
+  <section id="tela-login" class="login">
+    <div class="login-card">
+      <div class="marca"><span class="logo">◉</span> RadarLicita</div>
+      <p class="sub">As licitações certas para a sua pequena empresa — e a habilitação em dia.</p>
+      <form id="form-login">
+        <label>E-mail <input name="email" type="email" required value="marcos@limpamais.com.br" /></label>
+        <label>Senha <input name="senha" type="password" required value="radar2026" /></label>
+        <button class="btn primario" type="submit">Entrar</button>
+        <p class="erro" id="erro-login"></p>
+      </form>
+      <p class="dica">Conta de demonstração já preenchida.</p>
+    </div>
+  </section>
+
+  <!-- Aplicação -->
+  <section id="tela-app" class="app oculto">
+    <header class="topo">
+      <div class="marca"><span class="logo">◉</span> RadarLicita</div>
+      <nav id="abas">
+        <button data-aba="radar" class="ativa">Radar</button>
+        <button data-aba="pipeline">Minhas licitações</button>
+        <button data-aba="certidoes">Certidões</button>
+        <button data-aba="alertas">Alertas <span id="badge-alertas" class="badge oculto"></span></button>
+        <button data-aba="perfil">Perfil</button>
+      </nav>
+      <div class="usuario"><span id="nome-usuario"></span> <button id="sair" class="btn link">Sair</button></div>
+    </header>
+
+    <main>
+      <!-- RADAR -->
+      <div id="aba-radar" class="aba">
+        <div class="cabecalho">
+          <div>
+            <h1>Editais compatíveis com a sua empresa</h1>
+            <p class="sub" id="resumo-radar"></p>
+          </div>
+          <div class="acoes">
+            <select id="filtro-uf"><option value="">Todas as UFs</option></select>
+            <select id="filtro-score">
+              <option value="1">Qualquer aderência</option>
+              <option value="60" selected>Aderência ≥ 60%</option>
+              <option value="80">Aderência ≥ 80%</option>
+            </select>
+            <button id="btn-pncp" class="btn">↻ Buscar no PNCP</button>
+          </div>
+        </div>
+        <div id="lista-radar" class="cards"></div>
+      </div>
+
+      <!-- PIPELINE -->
+      <div id="aba-pipeline" class="aba oculto">
+        <h1>Minhas licitações</h1>
+        <div id="kanban" class="kanban"></div>
+      </div>
+
+      <!-- CERTIDÕES -->
+      <div id="aba-certidoes" class="aba oculto">
+        <h1>Cofre de certidões</h1>
+        <p class="sub">Certidão vencida no dia da sessão = inabilitação. Cadastre a validade e o RadarLicita avisa antes.</p>
+        <form id="form-certidao" class="linha-form">
+          <select name="tipo" id="tipo-certidao"></select>
+          <input name="validade" type="date" required />
+          <button class="btn primario">Salvar / renovar</button>
+        </form>
+        <table class="tabela">
+          <thead><tr><th>Certidão</th><th>Validade</th><th>Situação</th></tr></thead>
+          <tbody id="lista-certidoes"></tbody>
+        </table>
+      </div>
+
+      <!-- ALERTAS -->
+      <div id="aba-alertas" class="aba oculto">
+        <div class="cabecalho">
+          <div>
+            <h1>Alertas</h1>
+            <p class="sub">O resumo diário que chega no seu WhatsApp.</p>
+          </div>
+          <a id="btn-whatsapp" class="btn whatsapp" target="_blank" rel="noopener">Enviar resumo no WhatsApp</a>
+        </div>
+        <div id="conteudo-alertas"></div>
+      </div>
+
+      <!-- PERFIL -->
+      <div id="aba-perfil" class="aba oculto">
+        <h1>Perfil de busca</h1>
+        <p class="sub">O radar usa estas informações para calcular a aderência de cada edital.</p>
+        <form id="form-perfil" class="form-perfil">
+          <label>Palavras-chave do que você vende (separadas por vírgula)
+            <input name="palavrasChave" placeholder="limpeza, higiene, papel toalha" />
+          </label>
+          <label>UFs onde você entrega (separadas por vírgula)
+            <input name="ufs" placeholder="CE, RN, PI" />
+          </label>
+          <div class="duas">
+            <label>Valor mínimo (R$) <input name="valorMin" type="number" min="0" step="1000" /></label>
+            <label>Valor máximo (R$) <input name="valorMax" type="number" min="0" step="1000" /></label>
+          </div>
+          <label>WhatsApp (com DDD) <input name="whatsapp" placeholder="5585999990000" /></label>
+          <label class="check"><input name="meEpp" type="checkbox" /> Minha empresa é ME/EPP (LC 123/2006)</label>
+          <button class="btn primario">Salvar perfil</button>
+          <span class="ok" id="ok-perfil"></span>
+        </form>
+      </div>
+    </main>
+  </section>
+
+  <!-- Detalhe do edital -->
+  <div id="modal" class="modal oculto">
+    <div class="modal-card">
+      <button class="fechar" id="fechar-modal">×</button>
+      <div id="conteudo-modal"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast oculto"></div>
+  <script src="app.js"></script>
+</body>
+</html>
